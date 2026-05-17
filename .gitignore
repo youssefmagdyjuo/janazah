@@ -1,0 +1,35 @@
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Node.js (Backend)
+backend/node_modules/
+backend/.env
+backend/npm-debug.log*
+backend/yarn-debug.log*
+backend/yarn-error.log*
+backend/pids
+backend/logs
+backend/*.pid
+backend/*.seed
+backend/*.pid.lock
+
+# Flutter/Dart (Frontend)
+frontend/.dart_tool/
+frontend/.packages
+frontend/build/
+frontend/.pub-cache/
+frontend/.pub/
+frontend/lib/generated_plugin_registrant.dart
+frontend/*.iml
+frontend/.idea/
+frontend/.vscode/
+frontend/coverage/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
