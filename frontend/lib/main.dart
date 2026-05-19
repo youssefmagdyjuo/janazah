@@ -5,6 +5,7 @@ import 'core/theme/app_theme.dart';
 import 'features/auth/screens/welcome_screen.dart';
 import 'features/home/screens/main_screen.dart';
 import 'core/services/auth_service.dart';
+import 'core/providers/settings_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -18,17 +19,21 @@ void main() async {
   );
 }
 
-class JanazahApp extends StatelessWidget {
+class JanazahApp extends ConsumerWidget {
   final bool isLoggedIn;
 
   const JanazahApp({super.key, required this.isLoggedIn});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final settings = ref.watch(settingsProvider);
+
     return MaterialApp(
       title: 'Janazah',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: settings.themeMode,
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
@@ -38,7 +43,7 @@ class JanazahApp extends StatelessWidget {
         Locale('ar', ''),
         Locale('en', ''),
       ],
-      locale: const Locale('ar', ''), // Arabic default
+      locale: settings.locale,
       home: isLoggedIn ? const MainScreen() : const WelcomeScreen(),
     );
   }

@@ -1,51 +1,67 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
-  static const Color primaryGreen = Color(0xFF2E7D32);
-  static const Color secondaryGreen = Color(0xFF4CAF50);
-  static const Color backgroundLight = Color(0xFFF5F5F5);
-  static const Color textDark = Color(0xFF1E1E1E);
+  static const Color primaryGreen = Color(0xFF2C7B59); // Modern Green
 
   static ThemeData get lightTheme {
     return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.light,
       primaryColor: primaryGreen,
-      scaffoldBackgroundColor: backgroundLight,
-      colorScheme: ColorScheme.fromSeed(seedColor: primaryGreen),
-      fontFamily: 'Tajawal', // Assuming an Arabic font like Tajawal
+      scaffoldBackgroundColor: const Color(0xFFF9FBF9),
+      cardColor: Colors.white,
+      dividerColor: const Color(0xFFE2E8F0),
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: primaryGreen,
+        brightness: Brightness.light,
+        primary: primaryGreen,
+        background: const Color(0xFFF9FBF9),
+        surface: Colors.white,
+        onBackground: const Color(0xFF1E293B),
+        onSurface: const Color(0xFF1E293B),
+      ),
+      fontFamily: 'Tajawal',
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.white,
         elevation: 0,
-        iconTheme: IconThemeData(color: textDark),
+        iconTheme: IconThemeData(color: Color(0xFF1E293B)),
         titleTextStyle: TextStyle(
-          color: textDark,
+          color: Color(0xFF1E293B),
           fontSize: 20,
           fontWeight: FontWeight.bold,
+          fontFamily: 'Tajawal',
         ),
       ),
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: primaryGreen,
-          foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          padding: const EdgeInsets.symmetric(vertical: 16),
-        ),
+    );
+  }
+
+  static ThemeData get darkTheme {
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.dark,
+      primaryColor: primaryGreen,
+      scaffoldBackgroundColor: const Color(0xFF121212),
+      cardColor: const Color(0xFF1E1E1E),
+      dividerColor: const Color(0xFF2D2D2D),
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: primaryGreen,
+        brightness: Brightness.dark,
+        primary: primaryGreen,
+        background: const Color(0xFF121212),
+        surface: const Color(0xFF1E1E1E),
+        onBackground: Colors.white,
+        onSurface: Colors.white,
       ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: Colors.white,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: primaryGreen, width: 2),
+      fontFamily: 'Tajawal',
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Color(0xFF1E1E1E),
+        elevation: 0,
+        iconTheme: IconThemeData(color: Colors.white),
+        titleTextStyle: TextStyle(
+          color: Colors.white,
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+          fontFamily: 'Tajawal',
         ),
       ),
     );

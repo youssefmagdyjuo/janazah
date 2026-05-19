@@ -50,7 +50,7 @@ class AuthService {
       if (token == null) return null;
       
       final response = await _dio.get('/auth/me', options: Options(
-        headers: {'x-auth-token': token}
+        headers: {'Authorization': 'Bearer $token'}
       ));
       return response.data;
     } catch (e) {
